@@ -1,13 +1,12 @@
-/* Register component using react-hook-form + Yup */
-import React from 'react';
+/* Register component using react-hook-form + Yup and react-router navigation */
+import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
-import { useAppDispatch } from '../../hooks';
+import { useAppDispatch, useAppSelector } from '../../hooks';
 import { registerUser } from './authSlice';
 import './auth.css';
-import { useSelector } from 'react-redux';
-import { RootState } from '../../store';
+import { Link, useNavigate } from 'react-router-dom';
 
 type FormValues = {
   name: string;
@@ -28,14 +27,21 @@ const schema = yup.object().shape({
 
 const Register: React.FC = () => {
   const dispatch = useAppDispatch();
-  const { loading, error } = useSelector((s: RootState) => s.auth);
+  const { loading, error, isAuthenticated } = useAppSelector((s) => s.auth);
   const { register, handleSubmit, formState } = useForm<FormValues>({
     resolver: yupResolver(schema),
   });
+  const navigate = useNavigate();
 
   const onSubmit = (data: FormValues) => {
     dispatch(registerUser({ name: data.name, email: data.email, password: data.password }));
   };
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate('/dashboard');
+    }
+  }, [isAuthenticated, navigate]);
 
   return (
     <div className="auth-page">
@@ -72,12 +78,12 @@ const Register: React.FC = () => {
             {loading ? 'Creating account...' : 'Create account'}
           </button>
 
-          {error && <div className="server-error">{error}</div>}
+          {error && <div className="server-error">{String(error)}</div>}
         </form>
 
         <div className="auth-footer">
           <span>Already have an account?</span>
-          <a href="/login">Sign in</a>
+          <Link to="/login">Sign in</Link>
         </div>
       </div>
     </div>

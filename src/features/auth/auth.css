@@ -1,0 +1,78 @@
+/* Simple modern styles for auth pages */
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --primary:#4f46e5;
+  --accent:#7c3aed;
+  --danger:#ef4444;
+  --radius:12px;
+  --shadow: 0 6px 20px rgba(16,24,40,0.08);
+}
+
+*{box-sizing:border-box}
+body{background:linear-gradient(180deg,#eef2ff 0%,var(--bg) 100%);font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:#111827;margin:0;}
+
+/* page layout */
+.auth-page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:48px 16px;
+}
+
+/* card */
+.auth-card{
+  width:100%;
+  max-width:420px;
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(15,23,42,0.03);
+}
+
+.auth-card h2{margin:0 0 6px;font-size:1.5rem}
+.auth-card .muted{color:var(--muted);margin-bottom:18px;font-size:0.95rem}
+
+/* form */
+form{display:flex;flex-direction:column;gap:12px}
+label{display:flex;flex-direction:column;font-size:0.9rem;color:#111827}
+input{
+  margin-top:8px;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid rgba(15,23,42,0.08);
+  background:#fff;
+  font-size:0.95rem;
+  outline:none;
+  transition:box-shadow .15s, border-color .15s;
+}
+input:focus{box-shadow:0 4px 14px rgba(79,70,229,0.09);border-color:rgba(79,70,229,0.4)}
+
+.primary{
+  margin-top:6px;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  color:#fff;
+  padding:12px;
+  border-radius:10px;
+  border:0;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform .08s ease, box-shadow .08s;
+}
+.primary:active{transform:translateY(1px)}
+.primary[disabled]{opacity:.7;cursor:not-allowed}
+
+/* messages */
+.error{color:var(--danger);font-size:0.85rem;margin-top:6px}
+.server-error{color:var(--danger);margin-top:12px;font-weight:600}
+
+.auth-footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:0.9rem;color:var(--muted)}
+.auth-footer a{color:var(--primary);text-decoration:none;font-weight:600}
+
+/* responsive */
+@media (max-width:520px){
+  .auth-card{padding:20px;border-radius:10px}
+}

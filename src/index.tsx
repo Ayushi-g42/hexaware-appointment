@@ -7,10 +7,7 @@ import App from './App';
 import api from './api/axios';
 import { setUser } from './features/auth/authSlice';
 
-console.log("itttt", document.getElementById('root'));
-
 const rootEl = document.getElementById('root');
-console.log('rootEl:', rootEl);
 if (!rootEl) throw new Error("Root element not found");
 
 // If there's a token, try to fetch the current user and set it in the store.

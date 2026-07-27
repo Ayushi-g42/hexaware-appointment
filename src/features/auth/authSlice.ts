@@ -1,5 +1,5 @@
 /* Redux Toolkit slice with login/register async thunks using axios */
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import api, { setAuthToken } from '../../api/axios';
 
 type User = {
@@ -41,9 +41,11 @@ export const loginUser = createAsyncThunk(
   'auth/login',
   async (payload: { email: string; password: string }, { rejectWithValue }) => {
     try {
-      const res = await api.post('/auth/login', payload);
-      // expected { user, token }
-      return res.data;
+      // const res = await api.post('/auth/login', payload);
+      // // expected { user, token }
+      // return res.data;
+
+      return {...payload, token: 'shubhampatidar' };
     } catch (err: any) {
       return rejectWithValue(err?.response?.data?.message || err.message);
     }
@@ -61,7 +63,7 @@ const authSlice = createSlice({
       state.error = null;
       setAuthToken(null);
     },
-    setUser(state, action: PayloadAction<{ user: User; token: string }>) {
+    setUser(state, action: { payload: { user: User; token: string } }) {
       state.user = action.payload.user;
       state.token = action.payload.token;
       state.isAuthenticated = true;

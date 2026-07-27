@@ -7,17 +7,20 @@ import App from './App';
 import api from './api/axios';
 import { setUser } from './features/auth/authSlice';
 
+console.log("itttt", document.getElementById('root'));
+
 const rootEl = document.getElementById('root');
+console.log('rootEl:', rootEl);
 if (!rootEl) throw new Error("Root element not found");
 
 // If there's a token, try to fetch the current user and set it in the store.
-const token = localStorage.getItem('token');
+const token:any = localStorage.getItem('token');
 if (token) {
   api
     .get('/auth/me')
     .then((res) => {
       // expecting { user }
-      const user = res.data.user || null;
+      const user:any = res.data.user || null;
       if (user) {
         store.dispatch(setUser({ user, token }));
       }

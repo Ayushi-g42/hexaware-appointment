@@ -1,0 +1,18 @@
+---
+path: src/App.tsx
+---
+@@
+ import Dashboard from './pages/Dashboard';
++import BookAppointmentPage from './pages/Appointments/BookAppointmentPage';
+@@
+       />
++      <Route
++        path="/appointments/book"
++        element={
++          <ProtectedRoute>
++            <BookAppointmentPage />
++          </ProtectedRoute>
++        }
++      />
+     </Routes>
+ };

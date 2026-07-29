@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import ProviderCard from './ProviderCard';
 import ProviderFilter from './ProviderFilter';
+import { useAppDispatch } from '../../../../hooks';
+import { selectProvider } from '../../../store/slices/providerSlice';
+import { useNavigate } from 'react-router-dom';
 
 const PAGE_SIZE = 5;
 
@@ -12,6 +15,9 @@ const ProviderList: React.FC = () => {
   const [category, setCategory] = useState('');
   const [sortBy, setSortBy] = useState('');
   const [page, setPage] = useState(1);
+
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchProviders = async () => {
@@ -63,8 +69,8 @@ const ProviderList: React.FC = () => {
   const visible = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const handleSelect = (p: any) => {
-    // In the real workflow this would navigate to booking flow or set selected provider in redux
-    alert(`Selected provider: ${p.name}`);
+    dispatch(selectProvider(p));
+    navigate('/appointments/book');
   };
 
   return (

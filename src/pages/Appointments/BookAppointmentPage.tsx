@@ -4,21 +4,23 @@ import ProviderList from '../../components/Appointments/ProviderSearch/ProviderL
 import DatePicker from '../../components/Appointments/TimeSlotPicker/DatePicker';
 import TimeSlotGrid from '../../components/Appointments/TimeSlotPicker/TimeSlotGrid';
 import AppointmentDetailsForm from '../../components/Appointments/BookingForm/AppointmentDetailsForm';
-import { selectProvider } from '../../store/slices/providerSlice';
+import { selectProvider, clearSelectedProvider } from '../../store/slices/providerSlice';
 import { createAppointment, fetchAppointments } from '../../store/slices/appointmentSlice';
+import { toast } from 'react-toastify';
+import { Box, Grid, Paper, Typography, CircularProgress } from '@mui/material';
 
 const BookAppointmentPage: React.FC = () => {
-  console.log('BookAppointmentPage rendered');
   const dispatch = useAppDispatch();
-  const selected:any = useAppSelector((s:any) => s?.provider?.selected) || {};
+  const selected = useAppSelector((s: any) => s.provider.selected);
   const [date, setDate] = useState('');
   const [slot, setSlot] = useState<{ start: string; end: string } | null>(null);
   const [step, setStep] = useState(1);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => { dispatch(fetchAppointments()); }, [dispatch]);
 
   const handleProviderSelect = (provider: any) => {
-    dispatch(selectProvider(provider));
+    // selection handled in ProviderList via redux; keep step control here if necessary
     setStep(2);
   };
 
@@ -28,60 +30,84 @@ const BookAppointmentPage: React.FC = () => {
   };
 
   const handleSubmitDetails = async (values: any) => {
-    if (!selected || !date || !slot) return;
-    const payload = {
-      providerId: selected.id,
-      providerName: selected.name,
-      serviceType: values.serviceType,
-      date,
-      startTime: slot.start,
-      endTime: slot.end,
-      notes: values.notes,
-      location: selected.location
-    };
+    if (!selected || !date || !slot) {
+      toast.error('Missing selection');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const payload = {
+        providerId: selected.id,
+        providerName: selected.name,
+        serviceType: values.serviceType,
+        date,
+        startTime: slot.start,
+        endTime: slot.end,
+        notes: values.notes,
+        location: selected.location,
+      };
 
-    const result = await dispatch(createAppointment(payload));
-    // after create, write to mock-data file is a manual step or run provided script
-    alert('Booking confirmed (in-app state). To persist to mock-data file, run the provided script or ask me to commit the appointment to mock-data/json.');
-    setStep(1);
+      // dispatch createAppointment
+      const res: any = await dispatch(createAppointment(payload));
+      if (res && res.payload && res.payload.id) {
+        toast.success('Booking confirmed');
+        // refresh appointments so slot grid shows booked slot
+        await dispatch(fetchAppointments());
+        // reset flow
+        dispatch(clearSelectedProvider());
+        setDate('');
+        setSlot(null);
+        setStep(1);
+      } else {
+        toast.error('Failed to create booking');
+      }
+    } catch (e: any) {
+      toast.error(e.message || 'Failed to create booking');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 360px', gap: 16 }}>
-      <div>
+    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 360px' }, gap: 2 }}>
+      <Box>
         {step === 1 && (
-          <div>
-            <h2>Choose a provider</h2>
+          <Box>
+            <Typography variant="h5">Choose a provider</Typography>
             <ProviderList />
-          </div>
+          </Box>
         )}
 
         {step >= 2 && (
-          <div>
-            <h2>Choose date and time</h2>
+          <Box mt={2}>
+            <Typography variant="h5">Choose date and time</Typography>
             <DatePicker value={date} onChange={setDate} />
-            <div style={{ marginTop: 8 }}>
+            <Box mt={1}>
               <TimeSlotGrid provider={selected} date={date} onSelect={handleConfirmSlot} />
-            </div>
-          </div>
+            </Box>
+          </Box>
         )}
 
-      </div>
+      </Box>
 
-      <aside>
-        <h3>Booking summary</h3>
-        <div style={{ border: '1px solid #eee', padding: 12, borderRadius: 8, marginBottom: 12 }}>
+      <Paper sx={{ p: 2 }}>
+        <Typography variant="h6">Booking summary</Typography>
+        <Box sx={{ border: '1px solid #eee', p: 2, borderRadius: 1, my: 1 }}>
           <div><strong>Provider:</strong> {selected?.name || '—'}</div>
           <div><strong>Date:</strong> {date || '—'}</div>
           <div><strong>Time:</strong> {slot ? `${slot.start} - ${slot.end}` : '—'}</div>
-        </div>
+        </Box>
 
         {step === 3 && (
-          <AppointmentDetailsForm provider={selected} date={date} slot={slot} onSubmit={handleSubmitDetails} />
+          <div>
+            {submitting ? <CircularProgress /> : (
+              <AppointmentDetailsForm provider={selected} date={date} slot={slot} onSubmit={handleSubmitDetails} />
+            )}
+          </div>
         )}
 
-      </aside>
-    </div>
+      </Paper>
+    </Box>
   );
 };
 

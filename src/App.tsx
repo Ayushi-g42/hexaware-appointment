@@ -5,6 +5,7 @@ import Register from './features/auth/Register';
 import Dashboard from './pages/Dashboard';
 import ProtectedRoute from './components/ProtectedRoute';
 import RootRedirect from './components/RootRedirect';
+import BookAppointmentPage from './pages/Appointments/BookAppointmentPage';
 
 const App: React.FC = () => {
   return (
@@ -17,6 +18,14 @@ const App: React.FC = () => {
         element={
           <ProtectedRoute>
             <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/appointments/book"
+        element={
+          <ProtectedRoute>
+            <BookAppointmentPage />
           </ProtectedRoute>
         }
       />

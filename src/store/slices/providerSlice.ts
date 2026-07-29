@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 
 export type ProviderState = {
   selected: any | null;
@@ -10,7 +10,7 @@ const providerSlice = createSlice({
   name: 'provider',
   initialState,
   reducers: {
-    selectProvider(state, action: PayloadAction<any>) {
+    selectProvider(state, action: any) {
       state.selected = action.payload;
     },
     clearSelectedProvider(state) { state.selected = null; }

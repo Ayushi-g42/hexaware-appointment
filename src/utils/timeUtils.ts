@@ -4,7 +4,7 @@ export type Slot = {
   booked: boolean;
 };
 
-import { Provider } from '../components/Appointments/ProviderSearch/ProviderCard';
+// import { Provider } from '../components/Appointments/ProviderSearch/ProviderCard';
 
 // utility functions for time handling
 
@@ -28,7 +28,7 @@ export function weekdayFromDate(dateStr: string) {
   return names[n];
 }
 
-export function generateSlotsForDate(provider: Provider, date: string, existingBooked: { start: string; end: string }[] = []): Slot[] {
+export function generateSlotsForDate(provider: any, date: string, existingBooked: { start: string; end: string }[] = []): Slot[] {
   const day = weekdayFromDate(date);
   const availability = (provider as any).availability || {};
   const range = availability[day];

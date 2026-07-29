@@ -8,8 +8,9 @@ import { selectProvider } from '../../store/slices/providerSlice';
 import { createAppointment, fetchAppointments } from '../../store/slices/appointmentSlice';
 
 const BookAppointmentPage: React.FC = () => {
+  console.log('BookAppointmentPage rendered');
   const dispatch = useAppDispatch();
-  const selected = useAppSelector((s) => s.provider.selected);
+  const selected:any = useAppSelector((s:any) => s?.provider?.selected) || {};
   const [date, setDate] = useState('');
   const [slot, setSlot] = useState<{ start: string; end: string } | null>(null);
   const [step, setStep] = useState(1);

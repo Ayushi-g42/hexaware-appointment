@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import appointmentApi from '../../services/api/appointmentApi';
 
 export type Appointment = {
@@ -40,7 +40,7 @@ const slice = createSlice({
   name: 'appointments',
   initialState,
   reducers: {
-    addLocalAppointment(state, action: PayloadAction<Appointment>) {
+    addLocalAppointment(state, action: any) {
       state.items.push(action.payload);
     }
   },

@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import ProviderCard, { Provider } from './ProviderCard';
+import ProviderCard from './ProviderCard';
 import ProviderFilter from './ProviderFilter';
 
 const PAGE_SIZE = 5;
 
 const ProviderList: React.FC = () => {
-  const [providers, setProviders] = useState<Provider[]>([]);
+  const [providers, setProviders] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
@@ -62,7 +62,7 @@ const ProviderList: React.FC = () => {
 
   const visible = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  const handleSelect = (p: Provider) => {
+  const handleSelect = (p: any) => {
     // In the real workflow this would navigate to booking flow or set selected provider in redux
     alert(`Selected provider: ${p.name}`);
   };

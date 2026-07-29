@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Provider } from '../ProviderSearch/ProviderCard';
-import { generateSlotsForDate, Slot } from '../../../utils/timeUtils';
+// import { Provider } from '../ProviderSearch/ProviderCard';
+import { generateSlotsForDate } from '../../../utils/timeUtils';
 
 type Props = {
-  provider: Provider;
+  provider: any;
   date: string; // YYYY-MM-DD
-  onSelect?: (slot: Slot) => void;
+  onSelect?: (slot: any) => void;
 };
 
 const TimeSlotGrid: React.FC<Props> = ({ provider, date, onSelect }) => {
@@ -35,7 +35,7 @@ const TimeSlotGrid: React.FC<Props> = ({ provider, date, onSelect }) => {
   }, [provider, date]);
 
   const slots = useMemo(() => {
-    if (!provider || !date) return [] as Slot[];
+    if (!provider || !date) return [] as any;
     return generateSlotsForDate(provider, date, bookedSlots);
   }, [provider, date, bookedSlots]);
 
